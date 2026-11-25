@@ -1,14 +1,185 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="page">
-      <!-- Перенесите вашу верстку. Удалите статичные данные. Подключите скрипт -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>КУЛЬТ — Выберите дату и время</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page">
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand-logo site-header__logo" aria-label="КУЛЬТ — на главную">
+        <svg class="brand-logo__mark" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="3.2" stroke="currentColor" stroke-width="2" />
+          <circle cx="7" cy="19" r="3.2" stroke="currentColor" stroke-width="2" />
+          <line x1="9.8" y1="9.2" x2="22" y2="19.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <line x1="9.8" y1="16.8" x2="22" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span class="brand-logo__text">КУЛЬТ</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a href="#services" class="site-nav__link">Услуги</a></li>
+          <li class="site-nav__item"><a href="#gallery" class="site-nav__link">Галерея</a></li>
+          <li class="site-nav__item"><a href="#team" class="site-nav__link">Команда</a></li>
+          <li class="site-nav__item"><a href="#reviews" class="site-nav__link">Отзывы</a></li>
+          <li class="site-nav__item"><a href="#contacts" class="site-nav__link">Контакты</a></li>
+        </ul>
+      </nav>
     </div>
-  </body>
+  </header>
+
+  <section class="stepper-bar" aria-label="Этапы записи">
+    <div class="container stepper-bar__inner">
+      <ol class="stepper-list">
+        <li class="stepper-item stepper-item--completed">
+          <span class="stepper-item__badge" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="stepper-item__label">Мастер</span>
+        </li>
+
+        <li class="stepper-item__divider" aria-hidden="true"></li>
+
+        <li class="stepper-item stepper-item--completed">
+          <span class="stepper-item__badge" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="stepper-item__label">Услуги</span>
+        </li>
+
+        <li class="stepper-item__divider" aria-hidden="true"></li>
+
+        <li class="stepper-item stepper-item--current" aria-current="step">
+          <span class="stepper-item__badge">3</span>
+          <span class="stepper-item__label">Время</span>
+        </li>
+
+        <li class="stepper-item__divider" aria-hidden="true"></li>
+
+        <li class="stepper-item stepper-item--upcoming">
+          <span class="stepper-item__badge">4</span>
+          <span class="stepper-item__label">Контакты</span>
+        </li>
+
+        <li class="stepper-item__divider" aria-hidden="true"></li>
+
+        <li class="stepper-item stepper-item--upcoming">
+          <span class="stepper-item__badge">5</span>
+          <span class="stepper-item__label">Подтверждение</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <main class="booking-main" id="top">
+    <div class="container booking-main__inner">
+      <div class="booking-heading">
+        <a href="#prev-step" class="back-link">← Назад</a>
+        <h1 class="page-title">Выберите дату и время</h1>
+      </div>
+
+      <div class="picker-layout">
+        <section class="calendar-card" aria-label="Календарь">
+          <div class="calendar-card__top">
+            <h2 class="calendar-card__month" id="calendarMonth">Ноябрь 2026</h2>
+            <div class="calendar-card__controls">
+              <button type="button" class="month-nav-btn" id="prevMonthBtn" aria-label="Предыдущий месяц">‹</button>
+              <button type="button" class="month-nav-btn" id="nextMonthBtn" aria-label="Следующий месяц">›</button>
+            </div>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span class="calendar-weekdays__item">Пн</span>
+            <span class="calendar-weekdays__item">Вт</span>
+            <span class="calendar-weekdays__item">Ср</span>
+            <span class="calendar-weekdays__item">Чт</span>
+            <span class="calendar-weekdays__item">Пт</span>
+            <span class="calendar-weekdays__item">Сб</span>
+            <span class="calendar-weekdays__item">Вс</span>
+          </div>
+
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </section>
+
+        <section class="slots-card" aria-label="Доступное время">
+          <h2 class="slots-card__title">Доступное время</h2>
+          <div class="slots-grid" id="slotsGrid"></div>
+        </section>
+      </div>
+
+      <section class="summary-bar" aria-label="Выбранная запись">
+        <p class="summary-bar__info" id="summaryInfo">Выбрано: 18 ноября 2026 • 14:00 • Дмитрий</p>
+        <button type="button" class="primary-btn" id="nextStepBtn">Далее →</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container site-footer__inner">
+      <div class="site-footer__top">
+        <div class="site-footer__brand-col">
+          <a href="#top" class="brand-logo site-footer__logo" aria-label="КУЛЬТ">
+            <svg class="brand-logo__mark" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="3.2" stroke="currentColor" stroke-width="2" />
+              <circle cx="7" cy="19" r="3.2" stroke="currentColor" stroke-width="2" />
+              <line x1="9.8" y1="9.2" x2="22" y2="19.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <line x1="9.8" y1="16.8" x2="22" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span class="brand-logo__text">КУЛЬТ</span>
+          </a>
+          <p class="site-footer__description">
+            Студия мужских и женских стрижек. Создаём стиль, который подходит именно вам
+          </p>
+        </div>
+
+        <div class="site-footer__col">
+          <h3 class="site-footer__heading">КОНТАКТЫ</h3>
+          <ul class="contact-list">
+            <li class="contact-list__item">
+              <svg class="contact-list__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 14C8 14 13 9.7 13 6.2C13 3.4 10.8 1.2 8 1.2C5.2 1.2 3 3.4 3 6.2C3 9.7 8 14 8 14Z" stroke="currentColor" stroke-width="1.5" />
+                <circle cx="8" cy="6.2" r="1.8" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+              <span class="contact-list__text">ул. Садовая, 15, Москва</span>
+            </li>
+            <li class="contact-list__item">
+              <svg class="contact-list__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 2.5H6.8L7.8 5.2L6.4 6.3C7.1 7.8 8.2 8.9 9.7 9.6L10.8 8.2L13.5 9.2V11.5C13.5 12.1 13 12.5 12.4 12.5C7.4 12.2 3.8 8.6 3.5 3.6C3.5 3 3.9 2.5 4.5 2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+              </svg>
+              <a href="tel:+74951234567" class="contact-list__link">+7 (495) 123-45-67</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <h3 class="site-footer__heading">РЕЖИМ РАБОТЫ</h3>
+          <ul class="schedule-list">
+            <li class="schedule-list__item">Пн–Пт: 9:00 – 21:00</li>
+            <li class="schedule-list__item">Сб–Вс: 10:00 – 19:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p class="site-footer__copyright">© 2026. Все права защищены.</p>
+        <a href="#privacy" class="site-footer__policy">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
 </html>
